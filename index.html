@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEZONE - Tienda Interactiva</title>
+    <style>
+        :root { --primary: #00f2ff; --bg: #0a0a0c; --card-bg: #16161a; }
+        body { background-color: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding-bottom: 50px; }
+        
+        header { display: flex; justify-content: space-between; padding: 20px 5%; background: #000; border-bottom: 2px solid var(--primary); align-items: center; }
+        
+        .container { display: flex; padding: 20px; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        
+        .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; flex: 2; }
+        
+        .card { background: var(--card-bg); padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #333; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        
+        .card img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        
+        .price { font-size: 1.4rem; color: var(--primary); font-weight: bold; margin: 10px 0; }
+        
+        .cart-panel { flex: 1; min-width: 300px; background: #111; padding: 20px; border-radius: 15px; border: 1px dashed var(--primary); height: fit-content; }
+        
+        button { background: var(--primary); border: none; padding: 12px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 8px; font-size: 1rem; transition: 0.2s; }
+        button:active { transform: scale(0.95); }
+        
+        .btn-buy { background: #39ff14; color: black; margin-top: 15px; }
+        
+        ul { list-style: none; padding: 0; max-height: 300px; overflow-y: auto; }
+        li { background: #222; margin: 5px 0; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GAMEZONE</h1>
+        <div style="font-size: 1.2rem;">🛒 Items: <span id="cart-count">0</span></div>
+    </header>
+
+    <div class="container">
+        <section class="catalog">
+            <div class="card">
+                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/aajH8SB99DAtY9u7Sbc9EKaB.png" alt="Elden Ring">
+                <h3>Elden Ring</h3>
+                <p class="price">$59.99</p>
+                <button onclick="agregarAlCarrito('Elden Ring', 59.99)">Agregar</button>
+            </div>
+
+            <div class="card">
+                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202303/1516/26e382d3345862d3a391584c379a617d5982e5b7461c360b.png" alt="Zelda">
+                <h3>Zelda: TotK</h3>
+                <p class="price">$69.99</p>
+                <button onclick="agregarAlCarrito('Zelda: TotK', 69.99)">Agregar</button>
+            </div>
+
+            <div class="card">
+                <img src="https://assets.xboxservices.com/assets/75/7a/757a3e74-7299-4700-bc7e-3c990264b4c7.jpg?n=Halo-Infinite_GLP-Page-Hero-1080_1920x1080.jpg" alt="Halo">
+                <h3>Halo Infinite</h3>
+                <p class="price">$45.00</p>
+                <button onclick="agregarAlCarrito('Halo Infinite', 45.00)">Agregar</button>
+            </div>
+        </section>
+
+        <aside class="cart-panel">
+            <h2>Tu Compra</h2>
+            <ul id="cart-items">
+                <p id="empty-msg" style="color: #666;">El carrito está vacío</p>
+            </ul>
+            <hr style="border: 0.5px solid #333;">
+            <p style="font-size: 1.5rem;">Total: <span style="color: var(--primary); font-weight: bold;">$<span id="total-price">0.00</span></span></p>
+            <button class="btn-buy" onclick="finalizarCompra()">PAGAR AHORA</button>
+        </aside>
+    </div>
+
+    <script>
+        let carrito = [];
+        let total = 0;
+
+        function agregarAlCarrito(nombre, precio) {
+            const msg = document.getElementById('empty-msg');
+            if(msg) msg.remove();
+            carrito.push({ nombre, precio });
+            total += precio;
+
+            const lista = document.getElementById('cart-items');
+            const nuevoItem = document.createElement('li');
+            nuevoItem.innerHTML = `<span>${nombre}</span> <b>$${precio}</b>`;
+            lista.appendChild(nuevoItem);
+
+            document.getElementById('total-price').textContent = total.toFixed(2);
+            document.getElementById('cart-count').textContent = carrito.length;
+            
+            console.log("Agregado: " + nombre); // Para ver en la consola de F12
+        }
+
+        function finalizarCompra() {
+            if (carrito.length === 0) {
+                alert("❌ ¡Aún no has elegido ningún juego!");
+                return;
+            }
+            
+            alert("🎮 ¡COMPRA EXITOSA!\n\nHas comprado " + carrito.length + " juegos.\nTotal cargado: $" + total.toFixed(2) + "\n\n¡Gracias por elegir GAMEZONE!");
+            
+            carrito = [];
+            total = 0;
+            document.getElementById('cart-items').innerHTML = '<p id="empty-msg" style="color: #666;">El carrito está vacío</p>';
+            document.getElementById('total-price').textContent = "0.00";
+            document.getElementById('cart-count').textContent = "0";
+        }
+    </script>
+</body>
+</html>
